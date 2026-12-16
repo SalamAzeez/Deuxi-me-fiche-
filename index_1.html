@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fiche client – Création de site web</title>
+<meta name="claude:search" content="Formulaire de fiche client pour la création d’un site web. L’entrepreneur y saisit le nom de son entreprise, ses coordonnées (WhatsApp, e-mail), ses services, ses réseaux sociaux et ses préférences de style, puis envoie le résumé par WhatsApp ou e-mail. Aussi appelé brief client ou questionnaire de démarrage de projet.">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--tx:#1b1f24;--mu:#5d6672;--bd:#d9dde3;--ac:#0f7b5f;--ac2:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171a;--card:#1d2226;--tx:#eceff2;--mu:#9aa4af;--bd:#333b43;--ac:#3ecf9f;--ac2:#06251c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14171a;--card:#1d2226;--tx:#eceff2;--mu:#9aa4af;--bd:#333b43;--ac:#3ecf9f;--ac2:#06251c;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+main{max-width:680px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.5rem;margin:0 0 4px}
+.sub{color:var(--mu);margin:0 0 20px}
+fieldset{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin:0 0 16px}
+legend{font-weight:600;padding:0 8px;color:var(--ac)}
+label{display:block;font-size:.9rem;font-weight:500;margin:12px 0 4px}
+label:first-of-type{margin-top:0}
+input,textarea,select{width:100%;padding:10px 12px;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:8px}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--ac);border-color:transparent}
+textarea{min-height:84px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.row{grid-template-columns:1fr}}
+.req{color:#d33}
+button{font:inherit;font-weight:600;padding:12px 16px;border-radius:10px;border:0;cursor:pointer;background:var(--ac);color:var(--ac2)}
+button.sec{background:transparent;color:var(--tx);border:1px solid var(--bd)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+#out{display:none;margin-top:16px}
+#out textarea{min-height:200px;font-size:.85rem}
+.msg{color:var(--mu);font-size:.85rem;margin-top:8px}
+</style>
+</head>
+<body>
+<main>
+<h1>📝 Fiche client – Votre site web</h1>
+<p class="sub">Remplissez ce formulaire : plus vos réponses sont précises, plus votre site sera fidèle à votre entreprise. Les champs marqués <span class="req">*</span> sont obligatoires.</p>
+
+<div id="f">
+<fieldset><legend>1. Votre entreprise</legend>
+<label for="ent">Nom de l’entreprise <span class="req">*</span></label><input id="ent" placeholder="Ex. : Boutique Aya Mode">
+<label for="sec">Secteur d’activité</label><input id="sec" placeholder="Ex. : mode, restauration, coiffure, BTP…">
+<label for="slo">Slogan (si vous en avez un)</label><input id="slo">
+<label for="des">Présentation de l’entreprise</label><textarea id="des" placeholder="Qui êtes-vous ? Depuis quand ? Qu’est-ce qui vous distingue ?"></textarea>
+<label for="srv">Produits / services à présenter</label><textarea id="srv" placeholder="Listez-les, un par ligne, avec les prix si possible"></textarea>
+</fieldset>
+
+<fieldset><legend>2. Vos coordonnées</legend>
+<label for="nom">Nom de l’entrepreneur <span class="req">*</span></label><input id="nom" autocomplete="name">
+<div class="row"><div><label for="wa">Numéro WhatsApp <span class="req">*</span></label><input id="wa" type="tel" inputmode="tel" placeholder="+225 07 00 00 00 00" autocomplete="tel"></div>
+<div><label for="tel">Autre téléphone</label><input id="tel" type="tel" inputmode="tel"></div></div>
+<label for="mail">Adresse e-mail (Gmail)</label><input id="mail" type="email" placeholder="exemple@gmail.com" autocomplete="email">
+<div class="row"><div><label for="ville">Ville / quartier</label><input id="ville"></div>
+<div><label for="hor">Horaires d’ouverture</label><input id="hor" placeholder="Lun–Sam, 8h–18h"></div></div>
+<label for="adr">Adresse complète</label><input id="adr">
+</fieldset>
+
+<fieldset><legend>3. Réseaux sociaux</legend>
+<div class="row"><div><label for="fb">Facebook</label><input id="fb" placeholder="Lien ou nom de la page"></div>
+<div><label for="ig">Instagram</label><input id="ig" placeholder="@votrecompte"></div></div>
+<div class="row"><div><label for="tk">TikTok</label><input id="tk" placeholder="@votrecompte"></div>
+<div><label for="ot">Autre</label><input id="ot" placeholder="LinkedIn, YouTube…"></div></div>
+</fieldset>
+
+<fieldset><legend>4. Votre futur site</legend>
+<label for="obj">Objectif principal du site</label>
+<select id="obj"><option value="">— Choisir —</option><option>Présenter mon entreprise</option><option>Recevoir des commandes / réservations</option><option>Vendre en ligne (boutique)</option><option>Montrer mon portfolio / réalisations</option><option>Être contacté facilement par WhatsApp</option><option>Autre</option></select>
+<label for="pag">Pages souhaitées</label><input id="pag" placeholder="Accueil, Services, Galerie, Contact…">
+<div class="row"><div><label for="col">Couleurs préférées</label><input id="col" placeholder="Ex. : vert et blanc"></div>
+<div><label for="log">Avez-vous un logo ?</label><select id="log"><option value="">— Choisir —</option><option>Oui, je vous l’envoie</option><option>Non, j’aimerais en avoir un</option></select></div></div>
+<label for="dom">Nom de domaine souhaité</label><input id="dom" placeholder="Ex. : www.monentreprise.ci">
+<label for="ref">Sites que vous aimez (exemples)</label><input id="ref" placeholder="Liens de sites qui vous inspirent">
+<label for="rem">Remarques ou demandes particulières</label><textarea id="rem"></textarea>
+</fieldset>
+
+<div class="actions"><button id="go">Générer le résumé</button><button class="sec" id="rst">Effacer</button></div>
+<p class="msg" id="err" style="color:#d33"></p>
+</div>
+
+<div id="out">
+<fieldset><legend>Résumé à envoyer</legend>
+<textarea id="sum" readonly></textarea>
+<div class="actions">
+<button id="bwa">Envoyer par WhatsApp</button>
+<button class="sec" id="bml">Envoyer par e-mail</button>
+<button class="sec" id="bcp">Copier</button>
+</div>
+<p class="msg" id="cm"></p>
+</fieldset>
+</div>
+</main>
+
+<script>
+// ⚙️ À MODIFIER : votre numéro WhatsApp (format international, chiffres seulement, ex. "2250700000000") et votre e-mail.
+var MON_WHATSAPP = "";
+var MON_EMAIL = "";
+
+var F = [
+ ["Entreprise","ent"],["Secteur","sec"],["Slogan","slo"],["Présentation","des"],["Produits/services","srv"],
+ ["Entrepreneur","nom"],["WhatsApp","wa"],["Autre téléphone","tel"],["E-mail","mail"],["Ville/quartier","ville"],["Horaires","hor"],["Adresse","adr"],
+ ["Facebook","fb"],["Instagram","ig"],["TikTok","tk"],["Autre réseau","ot"],
+ ["Objectif du site","obj"],["Pages souhaitées","pag"],["Couleurs","col"],["Logo","log"],["Nom de domaine","dom"],["Sites de référence","ref"],["Remarques","rem"]
+];
+var $ = function(i){return document.getElementById(i)};
+
+function build(){
+  var t = "📝 FICHE CLIENT – CRÉATION DE SITE WEB\n\n";
+  F.forEach(function(p){
+    var v = $(p[1]).value.trim();
+    if(v) t += "• " + p[0] + " : " + v + "\n";
+  });
+  return t;
+}
+
+$("go").onclick = function(){
+  var miss = ["ent","nom","wa"].filter(function(i){return !$(i).value.trim()});
+  if(miss.length){
+    $("err").textContent = "Merci de remplir les champs obligatoires : nom de l’entreprise, nom de l’entrepreneur et numéro WhatsApp.";
+    $(miss[0]).focus(); return;
+  }
+  $("err").textContent = "";
+  $("sum").value = build();
+  $("out").style.display = "block";
+  $("out").scrollIntoView({behavior:"smooth"});
+};
+
+$("rst").onclick = function(){
+  F.forEach(function(p){$(p[1]).value = ""});
+  $("out").style.display = "none"; $("err").textContent = "";
+};
+
+$("bwa").onclick = function(){
+  var u = "https://wa.me/" + MON_WHATSAPP + "?text=" + encodeURIComponent($("sum").value);
+  window.open(u, "_blank", "noopener");
+};
+
+$("bml").onclick = function(){
+  var u = "mailto:" + MON_EMAIL + "?subject=" + encodeURIComponent("Fiche client – " + $("ent").value.trim()) + "&body=" + encodeURIComponent($("sum").value);
+  window.location.href = u;
+};
+
+$("bcp").onclick = function(){
+  var s = $("sum");
+  s.select();
+  var ok = false;
+  try{ ok = document.execCommand("copy"); }catch(e){}
+  $("cm").textContent = ok ? "Résumé copié ✔" : "Sélectionnez le texte et copiez-le manuellement.";
+};
+</script>
+</body>
+</html>
